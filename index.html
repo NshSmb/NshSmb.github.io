@@ -557,6 +557,20 @@ footer strong{
 .legal-content h2,.legal-content h3{color:var(--blue)}
 .legal-close{position:sticky;top:0;float:right;border:0;border-radius:50%;width:35px;height:35px;background:var(--blue2);color:var(--blue);font-size:22px;cursor:pointer}
 .account-note{font-size:14px;color:var(--muted)}
+
+.auth-form{display:grid;gap:8px;margin-top:12px;text-align:left}
+.auth-form>label:not(.auth-consent){font-size:13px;font-weight:bold;color:var(--muted)}
+.auth-form input[type=email],.auth-form input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;font:inherit}
+.auth-consent{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.45;margin:6px 0}
+.auth-consent input{margin-top:3px}
+.auth-consent a,.auth-link{color:var(--blue)}
+.auth-actions{display:flex;gap:8px}
+.auth-actions button{flex:1}
+.account-button.secondary{background:#e8f4fa;color:var(--blue)!important}
+.google-button{background:#344955}
+.auth-link{border:0;background:transparent;text-decoration:underline;cursor:pointer;padding:5px;font:inherit;font-size:13px}
+.auth-form button[hidden]{display:none}
+
 @media(max-width:700px){.extra-grid{grid-template-columns:1fr}}
 
 </style>
@@ -1005,9 +1019,22 @@ target="_blank">
     </article>
     <article class="extra-card">
       <h3>🔐 Հաշիվ և մուտք</h3>
-      <p>Google-ով կամ էլեկտրոնային փոստով մուտքի հնարավորությունը դեռ միացված չէ։ Անվտանգ հաշիվների համար անհրաժեշտ է նույնականացման ծառայության կարգավորում։</p>
-      <button class="account-button" type="button" id="accountSetupButton">Մուտքի կարգավիճակ</button>
-      <p class="account-note" id="accountStatus" aria-live="polite"></p>
+      <p>Մուտք գործիր Google-ով կամ էլեկտրոնային փոստով։ Գրանցման համար անհրաժեշտ է համաձայնել կայքի պայմաններին։</p>
+      <div class="auth-form">
+        <label for="authEmail">Էլեկտրոնային փոստ</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com">
+        <label for="authPassword">Գաղտնաբառ</label>
+        <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Առնվազն 6 նիշ">
+        <label class="auth-consent"><input id="authConsent" type="checkbox"> Կարդացել եմ և համաձայն եմ <a href="#privacy" data-legal="privacy">գաղտնիության քաղաքականությանը</a> և <a href="#terms" data-legal="terms">օգտագործման պայմաններին</a>։ Եթե անչափահաս եմ, ունեմ ծնողի/խնամակալի թույլտվությունը։</label>
+        <div class="auth-actions">
+          <button class="account-button" id="emailRegister" type="button">Գրանցվել</button>
+          <button class="account-button secondary" id="emailLogin" type="button">Մուտք</button>
+        </div>
+        <button class="account-button google-button" id="googleLogin" type="button">Մուտք Google-ով</button>
+        <button class="auth-link" id="resetPassword" type="button">Մոռացե՞լ ես գաղտնաբառը</button>
+        <button class="auth-link" id="logoutButton" type="button" hidden>Դուրս գալ</button>
+      </div>
+      <p class="account-note" id="accountStatus" aria-live="polite">Հաշիվը կօգտագործվի միայն մուտքի նույնականացման համար։</p>
     </article>
     <article class="extra-card">
       <h3>📜 Կայքի կանոններ</h3>
@@ -1445,12 +1472,12 @@ renderQuiz();
   const pages={
     privacy:`<h2 id="legalTitle">Գաղտնիության քաղաքականություն</h2>
       <p>Վերջին թարմացում՝ 23 դեկտեմբերի, 2026 թ.</p>
-      <p>Այս կայքը տեղեկատվական կայք է Բավրա գյուղի մասին։ Կայքի սեփական կոդը նախատեսված չէ անձնական հաշիվներ ստեղծելու կամ գաղտնաբառեր հավաքելու համար։</p>
-      <h3>Ինչ տվյալներ կարող են մշակվել</h3>
-      <ul><li>Կայքի այս տարբերակը չի պահանջում գրանցում և չունի սեփական հաշվի տվյալների բազա։</li><li>Եղանակի համար հարցում է ուղարկվում Open-Meteo ծառայությանը։</li><li>Քարտեզի համար բեռնվում է Google Maps, իսկ թարգմանության համար՝ Google Translate։ Այդ ծառայությունները կարող են ստանալ տեխնիկական տվյալներ, օրինակ՝ IP հասցե և դիտարկչի տվյալներ՝ իրենց քաղաքականությունների համաձայն։</li><li>Բավրա AI-ն աշխատում է նախապես պատրաստված պատասխաններով՝ տվյալ սարքի դիտարկչում։</li></ul>
-      <h3>Տվյալների անվտանգություն</h3><p>Մի՛ ուղարկիր այս կայքի չաթում գաղտնաբառեր, բանկային տվյալներ կամ այլ գաղտնի տեղեկություններ։ Կայքի սեփական մշակողը չի ստանում կամ պահպանում այդ չաթի հաղորդագրությունները սերվերում։</p>
-      <h3>Երրորդ կողմի ծառայություններ</h3><p>Google Maps, Google Translate և Open-Meteo ծառայությունների տվյալների մշակումը կարգավորվում է հենց այդ ծառայությունների քաղաքականություններով։</p>
-      <p>Եթե ապագայում ավելացվեն հաշիվներ կամ այլ տվյալներ հավաքող գործառույթներ, այս քաղաքականությունը պետք է թարմացվի մինչև դրանց գործարկումը։</p>`,
+      <p>Այս կայքը տեղեկատվական կայք է Բավրա գյուղի մասին։ Հաշվի գործառույթը նախատեսված է միայն օգտատիրոջ ինքնությունը հաստատելու և մուտքը կառավարելու համար։</p>
+      <h3>Ինչ տվյալներ են մշակվում</h3>
+      <ul><li>Էլեկտրոնային փոստով գրանցման դեպքում Firebase Authentication-ը մշակում է էլեկտրոնային փոստի հասցեն և գաղտնաբառի պաշտպանված նույնականացման տվյալները։ Կայքը չի տեսնում կամ պահում գաղտնաբառը պարզ տեքստով։</li><li>Google-ով մուտքի դեպքում Google-ը կարող է փոխանցել հաշվի հիմնական տվյալները, օրինակ՝ անունը, էլեկտրոնային փոստը և պրոֆիլի նկարը՝ ըստ ընտրված թույլտվությունների։</li><li>Firebase-ը կարող է մշակել տեխնիկական տվյալներ՝ նույնականացման, անվտանգության և չարաշահումների կանխարգելման համար։</li><li>Եղանակի համար հարցում է ուղարկվում Open-Meteo ծառայությանը։ Քարտեզի համար բեռնվում է Google Maps, իսկ թարգմանության համար՝ Google Translate։ Այդ ծառայությունները կարող են մշակել տեխնիկական տվյալներ՝ իրենց քաղաքականությունների համաձայն։</li><li>Բավրա AI-ն աշխատում է նախապես պատրաստված պատասխաններով՝ տվյալ սարքի դիտարկչում։</li></ul>
+      <h3>Տվյալների օգտագործում և պահպանում</h3><p>Հաշվի տվյալները մշակվում են Firebase Authentication-ի միջոցով։ Կայքը ներկայումս առանձին պրոֆիլային տվյալների բազա կամ օգտատիրոջ հաղորդագրությունների սերվերային պահոց չունի։ Հաշիվը ջնջելու կամ տվյալների վերաբերյալ հարցում անելու համար կապ հաստատիր կայքի ստեղծողի հետ։</p>
+      <h3>Երրորդ կողմի ծառայություններ</h3><p>Firebase, Google Maps, Google Translate և Open-Meteo ծառայությունների տվյալների մշակումը կարգավորվում է համապատասխան ծառայությունների քաղաքականություններով։</p>
+      <p>Մի՛ օգտագործիր ուրիշի էլեկտրոնային փոստը և մի՛ կիսվիր գաղտնաբառով։ Մինչև հաշիվ ստեղծելը համոզվիր, որ ունես ծնողի կամ խնամակալի թույլտվությունը, եթե դա անհրաժեշտ է քո տարիքի համար։</p>`,
     terms:`<h2 id="legalTitle">Օգտագործման պայմաններ</h2>
       <p>Վերջին թարմացում՝ 23 դեկտեմբերի, 2026 թ.</p>
       <ul><li>Կայքն օգտագործիր օրինական և հարգալից նպատակներով։</li><li>Մի՛ փորձիր վնասել կայքը, խափանել դրա աշխատանքը կամ խախտել այլ մարդկանց գաղտնիությունը։</li><li>Կայքում ներկայացված պատմական և համայնքային տեղեկությունները կարող են լրացվել կամ ուղղվել։ Կարևոր փաստերը ստուգիր լրացուցիչ աղբյուրներով։</li><li>Լուսանկարներն ու նյութերը կարող են պատկանել իրենց հեղինակներին։ Մի՛ տարածիր դրանք որպես քոնը՝ առանց թույլտվության։</li><li>Եղանակի և քարտեզի տվյալները տրամադրվում են արտաքին ծառայությունների միջոցով և կարող են ժամանակավորապես անհասանելի լինել։</li></ul>
@@ -1472,12 +1499,109 @@ renderQuiz();
   close.addEventListener('click',closeDialog);
   dialog.addEventListener('click',event=>{if(event.target===dialog)closeDialog();});
   document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDialog();});
-  const status=document.getElementById('accountStatus');
-  document.getElementById('accountSetupButton').addEventListener('click',()=>{
-    status.textContent='Google և email մուտքը դեռ ակտիվ չէ։ Այն միացնելու համար անհրաժեշտ է Firebase Authentication-ի նախագիծ և կարգավորումներ։ Այս կայքը այս պահին գաղտնաբառ չի հարցնում կամ պահպանում։';
-  });
   document.getElementById('copyrightYear').textContent=new Date().getFullYear();
 })();
+</script>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCi0qiR1o3imAr6nRhnEby5ZkaTE_dwuBM",
+  authDomain: "bavra-159bc.firebaseapp.com",
+  projectId: "bavra-159bc",
+  storageBucket: "bavra-159bc.firebasestorage.app",
+  messagingSenderId: "576651736294",
+  appId: "1:576651736294:web:6585382ebebc8b1217f727",
+  measurementId: "G-923W9C8ZXN"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+const $ = id => document.getElementById(id);
+const status = $('accountStatus');
+const email = $('authEmail');
+const password = $('authPassword');
+const consent = $('authConsent');
+const logoutButton = $('logoutButton');
+
+function say(message){ status.textContent = message; }
+function friendlyError(error){
+  const messages = {
+    'auth/email-already-in-use':'Այս էլեկտրոնային փոստով հաշիվ արդեն կա։ Փորձիր մուտք գործել։',
+    'auth/invalid-email':'Էլեկտրոնային փոստի հասցեն ճիշտ չէ։',
+    'auth/weak-password':'Գաղտնաբառը պետք է լինի առնվազն 6 նիշ։',
+    'auth/invalid-credential':'Էլեկտրոնային փոստը կամ գաղտնաբառը սխալ է։',
+    'auth/popup-closed-by-user':'Google մուտքի պատուհանը փակվել է։',
+    'auth/unauthorized-domain':'Այս կայքի հասցեն դեռ թույլատրված չէ Firebase-ում։',
+    'auth/operation-not-allowed':'Այս մուտքի եղանակը դեռ միացված չէ Firebase Console-ում։'
+  };
+  return messages[error.code] || 'Չհաջողվեց կատարել գործողությունը։ Ստուգիր Firebase Authentication կարգավորումները և փորձիր կրկին։';
+}
+function requireConsent(){
+  if(!consent.checked){
+    say('Գրանցվելուց առաջ նշիր համաձայնության վանդակը։');
+    return false;
+  }
+  return true;
+}
+$('emailRegister').addEventListener('click',async()=>{
+  if(!requireConsent()) return;
+  if(!email.value.trim() || !password.value){say('Լրացրու էլեկտրոնային փոստն ու գաղտնաբառը։');return;}
+  try{
+    await createUserWithEmailAndPassword(auth,email.value.trim(),password.value);
+    say('Հաշիվը ստեղծվեց։ Մուտքը հաջողվեց։');
+  }catch(error){say(friendlyError(error));}
+});
+$('emailLogin').addEventListener('click',async()=>{
+  if(!email.value.trim() || !password.value){say('Լրացրու էլեկտրոնային փոստն ու գաղտնաբառը։');return;}
+  try{
+    await signInWithEmailAndPassword(auth,email.value.trim(),password.value);
+    say('Մուտքը հաջողվեց։');
+  }catch(error){say(friendlyError(error));}
+});
+$('googleLogin').addEventListener('click',async()=>{
+  if(!requireConsent()) return;
+  try{
+    await signInWithPopup(auth,googleProvider);
+    say('Google մուտքը հաջողվեց։');
+  }catch(error){say(friendlyError(error));}
+});
+$('resetPassword').addEventListener('click',async()=>{
+  if(!email.value.trim()){say('Նախ լրացրու էլեկտրոնային փոստի հասցեն։');return;}
+  try{
+    await sendPasswordResetEmail(auth,email.value.trim());
+    say('Եթե այդ հասցեով հաշիվ կա, գաղտնաբառի վերականգնման նամակ կուղարկվի։');
+  }catch(error){say(friendlyError(error));}
+});
+logoutButton.addEventListener('click',async()=>{
+  try{await signOut(auth);say('Դուրս եկար հաշվից։');}
+  catch(error){say(friendlyError(error));}
+});
+onAuthStateChanged(auth,user=>{
+  if(user){
+    say('Մուտք գործած ես՝ ' + (user.email || 'Google հաշիվ') + '։');
+    logoutButton.hidden = false;
+    $('emailRegister').hidden = true;
+    $('emailLogin').hidden = true;
+    $('googleLogin').hidden = true;
+    $('resetPassword').hidden = true;
+    password.value = '';
+  }else{
+    logoutButton.hidden = true;
+    $('emailRegister').hidden = false;
+    $('emailLogin').hidden = false;
+    $('googleLogin').hidden = false;
+    $('resetPassword').hidden = false;
+  }
+});
 </script>
 
 </body>
