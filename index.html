@@ -542,6 +542,23 @@ footer strong{
   .bavra-ai-panel{right:8px;bottom:70px;width:calc(100vw - 16px)}
 }
 
+
+/* LEGAL, CREATOR AND ACCOUNT */
+.site-extra{padding:48px 0;background:#edf3f6}
+.extra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.extra-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.extra-card h3{color:var(--blue);margin-top:0}
+.extra-card a,.footer-links a{color:inherit}
+.account-button,.extra-action{display:inline-block;border:0;border-radius:22px;padding:10px 16px;background:var(--blue);color:#fff!important;font-weight:bold;text-decoration:none;cursor:pointer}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:14px}
+.legal-dialog{display:none;position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.62);padding:18px;align-items:center;justify-content:center}
+.legal-dialog.open{display:flex}
+.legal-content{position:relative;width:min(680px,100%);max-height:85vh;overflow:auto;background:#fff;color:var(--text);border-radius:16px;padding:26px;box-shadow:0 15px 50px rgba(0,0,0,.25)}
+.legal-content h2,.legal-content h3{color:var(--blue)}
+.legal-close{position:sticky;top:0;float:right;border:0;border-radius:50%;width:35px;height:35px;background:var(--blue2);color:var(--blue);font-size:22px;cursor:pointer}
+.account-note{font-size:14px;color:var(--muted)}
+@media(max-width:700px){.extra-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -563,6 +580,7 @@ footer strong{
 <a href="#weather">Եղանակ</a>
 <a href="#map">Քարտեզ</a>
 <a href="#quiz">Quiz</a>
+<a href="#creator">Մեր մասին</a>
 </div>
 
 <div class="languages">
@@ -972,19 +990,55 @@ target="_blank">
 
 <!-- FOOTER -->
 
+<section class="site-extra" id="creator">
+<div class="container">
+  <div class="section-title">
+    <h2>ℹ️ Կայքի մասին</h2>
+    <p>Բավրայի մասին տեղեկություններ, պատմություն և համայնքային հիշողություն</p>
+  </div>
+  <div class="extra-grid">
+    <article class="extra-card">
+      <h3>👨‍💻 Ստեղծող</h3>
+      <p><strong>Nshan Sumbulyan</strong></p>
+      <p>Բավրայի մասին այս կայքի ստեղծողն ու մշակողը։ Կայքի նպատակը գյուղի մասին տեղեկություններն ու պատմությունները ներկայացնելն է։</p>
+      <a href="https://github.com/NshSmb" target="_blank" rel="noopener noreferrer">GitHub-ի էջը ↗</a>
+    </article>
+    <article class="extra-card">
+      <h3>🔐 Հաշիվ և մուտք</h3>
+      <p>Google-ով կամ էլեկտրոնային փոստով մուտքի հնարավորությունը դեռ միացված չէ։ Անվտանգ հաշիվների համար անհրաժեշտ է նույնականացման ծառայության կարգավորում։</p>
+      <button class="account-button" type="button" id="accountSetupButton">Մուտքի կարգավիճակ</button>
+      <p class="account-note" id="accountStatus" aria-live="polite"></p>
+    </article>
+    <article class="extra-card">
+      <h3>📜 Կայքի կանոններ</h3>
+      <p>Կարդա գաղտնիության քաղաքականությունը, օգտագործման պայմանները և թույլտվությունների մասին տեղեկությունները։</p>
+      <p><a href="#privacy" data-legal="privacy">Գաղտնիության քաղաքականություն</a></p>
+      <p><a href="#terms" data-legal="terms">Օգտագործման պայմաններ</a></p>
+      <p><a href="#permissions" data-legal="permissions">Թույլտվություններ</a></p>
+    </article>
+  </div>
+</div>
+</section>
+
 <footer>
-
 <strong>📍 Բավրա Գյուղ</strong>
-
-<p>
-Շիրակի մարզ, Հայաստան
-</p>
-
-<p>
-Բավրայի պատմությունը՝ գյուղի պատմություններից և տեղեկություններից։
-</p>
-
+<p>Շիրակի մարզ, Հայաստան</p>
+<p>Բավրայի պատմությունը՝ գյուղի պատմություններից և տեղեկություններից։</p>
+<div class="footer-links">
+  <a href="#creator">Կայքի մասին</a>
+  <a href="#privacy" data-legal="privacy">Գաղտնիություն</a>
+  <a href="#terms" data-legal="terms">Պայմաններ</a>
+  <a href="#permissions" data-legal="permissions">Թույլտվություններ</a>
+</div>
+<p class="account-note">© <span id="copyrightYear"></span> Բավրա • Բոլոր իրավունքները պաշտպանված են</p>
 </footer>
+
+<div class="legal-dialog" id="legalDialog" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+  <div class="legal-content">
+    <button class="legal-close" type="button" id="legalClose" aria-label="Փակել">×</button>
+    <div id="legalBody"></div>
+  </div>
+</div>
 
 
 
@@ -1378,6 +1432,51 @@ renderQuiz();
       if(action==='chat') casualQuestion();
     });
   });
+})();
+</script>
+
+
+<script>
+/* SITE INFORMATION, PRIVACY AND TERMS */
+(function(){
+  const dialog=document.getElementById('legalDialog');
+  const body=document.getElementById('legalBody');
+  const close=document.getElementById('legalClose');
+  const pages={
+    privacy:`<h2 id="legalTitle">Գաղտնիության քաղաքականություն</h2>
+      <p>Վերջին թարմացում՝ 23 դեկտեմբերի, 2026 թ.</p>
+      <p>Այս կայքը տեղեկատվական կայք է Բավրա գյուղի մասին։ Կայքի սեփական կոդը նախատեսված չէ անձնական հաշիվներ ստեղծելու կամ գաղտնաբառեր հավաքելու համար։</p>
+      <h3>Ինչ տվյալներ կարող են մշակվել</h3>
+      <ul><li>Կայքի այս տարբերակը չի պահանջում գրանցում և չունի սեփական հաշվի տվյալների բազա։</li><li>Եղանակի համար հարցում է ուղարկվում Open-Meteo ծառայությանը։</li><li>Քարտեզի համար բեռնվում է Google Maps, իսկ թարգմանության համար՝ Google Translate։ Այդ ծառայությունները կարող են ստանալ տեխնիկական տվյալներ, օրինակ՝ IP հասցե և դիտարկչի տվյալներ՝ իրենց քաղաքականությունների համաձայն։</li><li>Բավրա AI-ն աշխատում է նախապես պատրաստված պատասխաններով՝ տվյալ սարքի դիտարկչում։</li></ul>
+      <h3>Տվյալների անվտանգություն</h3><p>Մի՛ ուղարկիր այս կայքի չաթում գաղտնաբառեր, բանկային տվյալներ կամ այլ գաղտնի տեղեկություններ։ Կայքի սեփական մշակողը չի ստանում կամ պահպանում այդ չաթի հաղորդագրությունները սերվերում։</p>
+      <h3>Երրորդ կողմի ծառայություններ</h3><p>Google Maps, Google Translate և Open-Meteo ծառայությունների տվյալների մշակումը կարգավորվում է հենց այդ ծառայությունների քաղաքականություններով։</p>
+      <p>Եթե ապագայում ավելացվեն հաշիվներ կամ այլ տվյալներ հավաքող գործառույթներ, այս քաղաքականությունը պետք է թարմացվի մինչև դրանց գործարկումը։</p>`,
+    terms:`<h2 id="legalTitle">Օգտագործման պայմաններ</h2>
+      <p>Վերջին թարմացում՝ 23 դեկտեմբերի, 2026 թ.</p>
+      <ul><li>Կայքն օգտագործիր օրինական և հարգալից նպատակներով։</li><li>Մի՛ փորձիր վնասել կայքը, խափանել դրա աշխատանքը կամ խախտել այլ մարդկանց գաղտնիությունը։</li><li>Կայքում ներկայացված պատմական և համայնքային տեղեկությունները կարող են լրացվել կամ ուղղվել։ Կարևոր փաստերը ստուգիր լրացուցիչ աղբյուրներով։</li><li>Լուսանկարներն ու նյութերը կարող են պատկանել իրենց հեղինակներին։ Մի՛ տարածիր դրանք որպես քոնը՝ առանց թույլտվության։</li><li>Եղանակի և քարտեզի տվյալները տրամադրվում են արտաքին ծառայությունների միջոցով և կարող են ժամանակավորապես անհասանելի լինել։</li></ul>
+      <p>Կայքից օգտվելով՝ համաձայնում ես այս կանոններին։ Եթե համաձայն չես, կարող ես դադարեցնել կայքի օգտագործումը։</p>`,
+    permissions:`<h2 id="legalTitle">Թույլտվություններ</h2>
+      <p>Կայքի այս տարբերակը չի պահանջում տեսախցիկի, խոսափողի, կոնտակտների կամ սարքի ֆայլերի հասանելիություն։ Այն նաև չի պահանջում տեղադրության թույլտվություն․ Բավրայի եղանակի համար օգտագործվում են նախապես սահմանված կոորդինատներ։</p>
+      <p>Քարտեզը, եղանակը և թարգմանությունը կարող են կապ հաստատել իրենց համապատասխան արտաքին ծառայությունների հետ։ Դիտարկչի սովորական անվտանգության և թխուկների կարգավորումները շարունակում են գործել։</p>
+      <p>Եթե ապագայում որևէ գործառույթ պահանջի նոր թույլտվություն, դրա նպատակը պետք է բացատրվի նախքան թույլտվություն խնդրելը։</p>`
+  };
+  document.querySelectorAll('[data-legal]').forEach(link=>{
+    link.addEventListener('click',event=>{
+      event.preventDefault();
+      body.innerHTML=pages[link.dataset.legal] || '';
+      dialog.classList.add('open');
+      close.focus();
+    });
+  });
+  function closeDialog(){dialog.classList.remove('open');}
+  close.addEventListener('click',closeDialog);
+  dialog.addEventListener('click',event=>{if(event.target===dialog)closeDialog();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDialog();});
+  const status=document.getElementById('accountStatus');
+  document.getElementById('accountSetupButton').addEventListener('click',()=>{
+    status.textContent='Google և email մուտքը դեռ ակտիվ չէ։ Այն միացնելու համար անհրաժեշտ է Firebase Authentication-ի նախագիծ և կարգավորումներ։ Այս կայքը այս պահին գաղտնաբառ չի հարցնում կամ պահպանում։';
+  });
+  document.getElementById('copyrightYear').textContent=new Date().getFullYear();
 })();
 </script>
 
