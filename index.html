@@ -573,10 +573,51 @@ footer strong{
 
 @media(max-width:700px){.extra-grid{grid-template-columns:1fr}}
 
+
+/* SIMPLE SIGN-IN GATE */
+.auth-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(145deg,#eaf4f8,#f7f9fb);overflow:auto}
+.auth-gate[hidden]{display:none}
+.auth-gate-card{width:min(420px,100%);background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px;box-shadow:0 15px 45px rgba(0,0,0,.12);text-align:center}
+.auth-gate-card h1{color:var(--blue);font-size:32px;margin:0 0 5px}
+.auth-gate-card>p{color:var(--muted);margin:5px 0 18px}
+.auth-gate-card .auth-form{text-align:left}
+.auth-gate-card .auth-actions{display:grid;grid-template-columns:1fr 1fr}
+.auth-gate-card .google-button{width:100%;margin-top:8px}
+.auth-gate-card .auth-link{display:block;margin:8px auto 0}
+.auth-gate-card .legal-mini{font-size:12px;color:var(--muted);margin-top:16px}
+.auth-gate-card .legal-mini a{color:var(--blue)}
+.auth-gate-card .gate-brand{font-size:42px;margin-bottom:5px}
+#legalDialog{z-index:10001}
+
 </style>
 </head>
 
 <body>
+
+<!-- SIMPLE ACCOUNT GATE: the site opens after successful sign-in -->
+<div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="auth-gate-card">
+    <div class="gate-brand">📍</div>
+    <h1 id="gateTitle">Բավրա</h1>
+    <p>Բարի գալուստ։ Գրանցվիր կամ մուտք գործիր՝ կայքը բացելու համար։</p>
+    <div class="auth-form">
+      <label for="authEmail">Էլեկտրոնային փոստ</label>
+      <input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com">
+      <label for="authPassword">Գաղտնաբառ</label>
+      <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Առնվազն 6 նիշ">
+      <label class="auth-consent"><input id="authConsent" type="checkbox"> Համաձայն եմ <a href="#privacy" data-legal="privacy">գաղտնիության քաղաքականությանը</a> և <a href="#terms" data-legal="terms">պայմաններին</a>։ Անհրաժեշտության դեպքում ունեմ ծնողի/խնամակալի թույլտվությունը։</label>
+      <div class="auth-actions">
+        <button class="account-button" id="emailRegister" type="button">Գրանցվել</button>
+        <button class="account-button secondary" id="emailLogin" type="button">Մուտք</button>
+      </div>
+      <button class="account-button google-button" id="googleLogin" type="button">Շարունակել Google-ով</button>
+      <button class="auth-link" id="resetPassword" type="button">Մոռացե՞լ ես գաղտնաբառը</button>
+    </div>
+    <p class="account-note" id="accountStatus" aria-live="polite">Գրանցվելուց հետո կբացվի Բավրայի կայքը։</p>
+    <p class="legal-mini"><a href="#privacy" data-legal="privacy">Գաղտնիություն</a> · <a href="#terms" data-legal="terms">Պայմաններ</a> · <a href="#permissions" data-legal="permissions">Թույլտվություններ</a></p>
+  </div>
+</div>
+
 
 <!-- NAVIGATION -->
 
@@ -1018,23 +1059,10 @@ target="_blank">
       <a href="https://github.com/NshSmb" target="_blank" rel="noopener noreferrer">GitHub-ի էջը ↗</a>
     </article>
     <article class="extra-card">
-      <h3>🔐 Հաշիվ և մուտք</h3>
-      <p>Մուտք գործիր Google-ով կամ էլեկտրոնային փոստով։ Գրանցման համար անհրաժեշտ է համաձայնել կայքի պայմաններին։</p>
-      <div class="auth-form">
-        <label for="authEmail">Էլեկտրոնային փոստ</label>
-        <input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com">
-        <label for="authPassword">Գաղտնաբառ</label>
-        <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Առնվազն 6 նիշ">
-        <label class="auth-consent"><input id="authConsent" type="checkbox"> Կարդացել եմ և համաձայն եմ <a href="#privacy" data-legal="privacy">գաղտնիության քաղաքականությանը</a> և <a href="#terms" data-legal="terms">օգտագործման պայմաններին</a>։ Եթե անչափահաս եմ, ունեմ ծնողի/խնամակալի թույլտվությունը։</label>
-        <div class="auth-actions">
-          <button class="account-button" id="emailRegister" type="button">Գրանցվել</button>
-          <button class="account-button secondary" id="emailLogin" type="button">Մուտք</button>
-        </div>
-        <button class="account-button google-button" id="googleLogin" type="button">Մուտք Google-ով</button>
-        <button class="auth-link" id="resetPassword" type="button">Մոռացե՞լ ես գաղտնաբառը</button>
-        <button class="auth-link" id="logoutButton" type="button" hidden>Դուրս գալ</button>
-      </div>
-      <p class="account-note" id="accountStatus" aria-live="polite">Հաշիվը կօգտագործվի միայն մուտքի նույնականացման համար։</p>
+      <h3>🔐 Հաշիվ</h3>
+      <p>Կայքի հիմնական բաժինները բացվում են մուտք գործելուց հետո։</p>
+      <p class="account-note">Մուտքը կառավարում է Firebase Authentication-ը։</p>
+      <button class="auth-link" id="logoutButton" type="button" hidden>Դուրս գալ</button>
     </article>
     <article class="extra-card">
       <h3>📜 Կայքի կանոններ</h3>
@@ -1586,20 +1614,17 @@ logoutButton.addEventListener('click',async()=>{
   catch(error){say(friendlyError(error));}
 });
 onAuthStateChanged(auth,user=>{
+  const gate = $('authGate');
   if(user){
-    say('Մուտք գործած ես՝ ' + (user.email || 'Google հաշիվ') + '։');
+    gate.hidden = true;
+    document.body.style.overflow = '';
+    say('Մուտքը հաջողվեց։ Բարի գալուստ Բավրա։');
     logoutButton.hidden = false;
-    $('emailRegister').hidden = true;
-    $('emailLogin').hidden = true;
-    $('googleLogin').hidden = true;
-    $('resetPassword').hidden = true;
     password.value = '';
   }else{
+    gate.hidden = false;
+    document.body.style.overflow = 'hidden';
     logoutButton.hidden = true;
-    $('emailRegister').hidden = false;
-    $('emailLogin').hidden = false;
-    $('googleLogin').hidden = false;
-    $('resetPassword').hidden = false;
   }
 });
 </script>
