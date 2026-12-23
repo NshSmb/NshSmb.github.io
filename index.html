@@ -126,7 +126,7 @@ nav{
   background-color:#315563;
   background-image:
     linear-gradient(rgba(20,45,60,.55), rgba(20,45,60,.55)),
-    url("file:///D:/bavra/DJI_0050.JPG");
+    url("DJI_0028.JPG");
   background-position:center;
   background-size:cover;
   color: white;
@@ -1022,7 +1022,35 @@ async function loadWeather(){
 
 function getWeatherLabel(code){
   const map = {
-    0:'Հ clear',1:'Մ partial',2:'Մ broken',3:'Մ overcast',45:'Մ fog',48:'Մ fog',51:'Մ drizzle',53:'Մ rain',55:'Մ rain',56:'Մ freezing',57:'Մ freezing',61:'Մ rain',63:'Մ rain',65:'Մ rain',66:'Մ freezing',67:'Մ freezing',71:'Ս snow',73:'Ս snow',75:'Ս snow',77:'Ս snow',80:'Մ rain',81:'Մ rain',82:'Մ rain',85:'Ս snow',86:'Ս snow',95:'Thunder',96:'Thunder',99:'Thunder'};
+    0:'Պարզ',
+    1:'Հիմնականում պարզ',
+    2:'Մասամբ ամպամած',
+    3:'Ամպամած',
+    45:'Մառախուղ',
+    48:'Մառախուղ',
+    51:'Թույլ մաղող անձրև',
+    53:'Մաղող անձրև',
+    55:'Ուժեղ մաղող անձրև',
+    56:'Սառցակալող մաղող անձրև',
+    57:'Ուժեղ սառցակալող մաղող անձրև',
+    61:'Թույլ անձրև',
+    63:'Անձրև',
+    65:'Ուժեղ անձրև',
+    66:'Սառցակալող անձրև',
+    67:'Ուժեղ սառցակալող անձրև',
+    71:'Թույլ ձյուն',
+    73:'Ձյուն',
+    75:'Ուժեղ ձյուն',
+    77:'Ձյան հատիկներ',
+    80:'Անձրևային տեղումներ',
+    81:'Անձրևային տեղումներ',
+    82:'Ուժեղ անձրևային տեղումներ',
+    85:'Ձյան տեղումներ',
+    86:'Ուժեղ ձյան տեղումներ',
+    95:'Ամպրոպ',
+    96:'Ամպրոպ և կարկուտ',
+    99:'Ուժեղ ամպրոպ և կարկուտ'
+  };
   return map[code] || 'Անհասանելի';
 }
 
@@ -1051,6 +1079,123 @@ function closeImage(){
   if (viewer) viewer.style.display = 'none';
 }
 
+</script>
+
+
+<script>
+/* =========================
+   FACTS AND BAVRA QUIZ
+========================= */
+
+const bavraFacts = [
+  'Բավրան գտնվում է Շիրակի մարզում՝ Հայաստանի հյուսիսային բարձրադիր հատվածում։',
+  'Կայքում նշված Բավրայի բարձրությունը մոտ 2,150 մետր է։',
+  'Հին Բավրան գտնվել է ներկայիս գյուղից ավելի հյուսիս՝ Վրաստանի սահմանին ավելի մոտ։',
+  'Նոր Բավրայի եկեղեցու կառուցման գաղափարը, ըստ կայքի պատմության, տվել է Կորյուն Սումբուլյանը։',
+  'Կայքի պատկերասրահում ներկայացված են Բավրայի և Սուրբ Նշան եկեղեցու լուսանկարները։'
+];
+
+let factIndex = 0;
+function nextFact(){
+  const factText = document.getElementById('factText');
+  if(!factText) return;
+  factIndex = (factIndex + 1) % bavraFacts.length;
+  factText.textContent = bavraFacts[factIndex];
+}
+
+const quizQuestions = [
+  {
+    question:'Որքա՞ն է Բավրայի մոտավոր բարձրությունը՝ ըստ կայքի։',
+    options:['1,800 մ','2,150 մ','2,500 մ'],
+    answer:1
+  },
+  {
+    question:'Ո՞ր մարզում է գտնվում Բավրան։',
+    options:['Լոռու','Շիրակի','Սյունիքի'],
+    answer:1
+  },
+  {
+    question:'Որտե՞ղ էր գտնվում Հին Բավրան՝ ըստ կայքի պատմության։',
+    options:['Ներկայիս գյուղից ավելի հյուսիս','Երևանի մոտ','Սևանի ափին'],
+    answer:0
+  },
+  {
+    question:'Ո՞վ է առաջարկել Նոր Բավրայի եկեղեցու կառուցման գաղափարը՝ ըստ կայքի։',
+    options:['Լև Սումբուլյանը','Կորյուն Սումբուլյանը','Գյուղի դպրոցի տնօրենը'],
+    answer:1
+  },
+  {
+    question:'Ո՞ր երկիրն է սահմանակից Բավրայի շրջանին։',
+    options:['Իրան','Վրաստան','Թուրքիա'],
+    answer:1
+  }
+];
+
+let quizIndex = 0;
+const quizAnswers = Array(quizQuestions.length).fill(null);
+
+function renderQuiz(){
+  const q = quizQuestions[quizIndex];
+  const question = document.getElementById('question');
+  const options = document.getElementById('options');
+  const progressText = document.getElementById('progressText');
+  const progressBar = document.getElementById('progressBar');
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  const result = document.getElementById('result');
+
+  if(!q || !options) return;
+  question.textContent = q.question;
+  progressText.textContent = 'Հարց ' + (quizIndex + 1) + ' / ' + quizQuestions.length;
+  progressBar.style.width = (((quizIndex + 1) / quizQuestions.length) * 100) + '%';
+  previous.disabled = quizIndex === 0;
+  next.disabled = quizAnswers[quizIndex] === null;
+  next.textContent = quizIndex === quizQuestions.length - 1 ? 'Ավարտել ✓' : 'Հաջորդ ►';
+  result.style.display = 'none';
+  options.replaceChildren();
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'quiz-option' + (quizAnswers[quizIndex] === index ? ' selected' : '');
+    button.textContent = option;
+    button.setAttribute('aria-pressed', quizAnswers[quizIndex] === index ? 'true' : 'false');
+    button.addEventListener('click', () => {
+      quizAnswers[quizIndex] = index;
+      renderQuiz();
+    });
+    options.appendChild(button);
+  });
+}
+
+document.getElementById('previous').addEventListener('click', () => {
+  if(quizIndex > 0){
+    quizIndex--;
+    renderQuiz();
+  }
+});
+
+document.getElementById('next').addEventListener('click', () => {
+  if(quizAnswers[quizIndex] === null) return;
+  if(quizIndex < quizQuestions.length - 1){
+    quizIndex++;
+    renderQuiz();
+  } else {
+    const score = quizQuestions.reduce((total, q, index) =>
+      total + (quizAnswers[index] === q.answer ? 1 : 0), 0);
+    document.getElementById('question').textContent = 'Վիկտորինան ավարտված է։';
+    document.getElementById('options').replaceChildren();
+    document.getElementById('progressText').textContent = 'Արդյունք';
+    document.getElementById('progressBar').style.width = '100%';
+    document.getElementById('previous').disabled = true;
+    document.getElementById('next').disabled = true;
+    const result = document.getElementById('result');
+    result.textContent = 'Դու հավաքեցիր ' + score + ' միավոր՝ ' + quizQuestions.length + '-ից։';
+    result.style.display = 'block';
+  }
+});
+
+renderQuiz();
 </script>
 
 </body>
