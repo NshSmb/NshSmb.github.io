@@ -494,6 +494,54 @@ footer strong{
     height:300px;
   }
 }
+
+/* MINI BAVRA AI */
+.bavra-ai-toggle{
+  position:fixed;right:20px;bottom:20px;z-index:120;
+  border:0;border-radius:28px;padding:13px 18px;
+  background:var(--blue);color:#fff;font-weight:700;
+  box-shadow:0 8px 25px rgba(0,0,0,.22);cursor:pointer;
+}
+.bavra-ai-panel{
+  position:fixed;right:20px;bottom:82px;z-index:120;
+  width:min(360px,calc(100vw - 28px));height:min(500px,calc(100vh - 115px));
+  display:none;flex-direction:column;overflow:hidden;
+  background:#fff;border:1px solid var(--border);border-radius:18px;
+  box-shadow:0 12px 40px rgba(0,0,0,.2);
+}
+.bavra-ai-panel.open{display:flex}
+.bavra-ai-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 15px;background:var(--blue);color:white;
+}
+.bavra-ai-head strong{font-size:16px}
+.bavra-ai-close{border:0;background:transparent;color:white;font-size:23px;cursor:pointer}
+.bavra-ai-messages{flex:1;overflow-y:auto;padding:14px;background:#f5f8fa}
+.bavra-ai-message{
+  max-width:90%;padding:10px 12px;margin:0 0 10px;
+  border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;
+}
+.bavra-ai-message.bot{background:#fff;border:1px solid var(--border);border-top-left-radius:4px}
+.bavra-ai-message.user{background:var(--blue);color:#fff;margin-left:auto;border-top-right-radius:4px}
+.bavra-ai-quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#fff}
+.bavra-ai-quick button{
+  border:1px solid #b9d8e7;border-radius:18px;padding:7px 10px;
+  background:var(--blue2);color:var(--blue);font-size:12px;cursor:pointer;
+}
+.bavra-ai-form{display:flex;gap:7px;padding:10px;border-top:1px solid var(--border);background:#fff}
+.bavra-ai-form input{
+  min-width:0;flex:1;border:1px solid var(--border);border-radius:20px;
+  padding:10px 12px;font:inherit;outline-color:var(--blue);
+}
+.bavra-ai-form button{
+  border:0;border-radius:20px;padding:0 15px;background:var(--blue);
+  color:#fff;font-weight:bold;cursor:pointer;
+}
+@media(max-width:480px){
+  .bavra-ai-toggle{right:12px;bottom:12px}
+  .bavra-ai-panel{right:8px;bottom:70px;width:calc(100vw - 16px)}
+}
+
 </style>
 </head>
 
@@ -939,6 +987,29 @@ target="_blank">
 </footer>
 
 
+
+<!-- MINI BAVRA AI CHAT -->
+<button class="bavra-ai-toggle" id="bavraAiToggle" type="button" aria-expanded="false" aria-controls="bavraAiPanel">🤖 Բավրա AI</button>
+<section class="bavra-ai-panel" id="bavraAiPanel" aria-label="Բավրա AI զրույց" aria-hidden="true">
+  <div class="bavra-ai-head">
+    <strong>🤖 Բավրա AI</strong>
+    <button class="bavra-ai-close" id="bavraAiClose" type="button" aria-label="Փակել">×</button>
+  </div>
+  <div class="bavra-ai-messages" id="bavraAiMessages" aria-live="polite">
+    <div class="bavra-ai-message bot">Բարև՜ 👋 Ես Բավրա AI-ն եմ։ Կարող եմ պատմել Բավրայի մասին, փոքրիկ հարցեր տալ կամ զրուցել նախասիրությունների շուրջ։ Ի՞նչ անենք։</div>
+  </div>
+  <div class="bavra-ai-quick">
+    <button type="button" data-ai="fact">📍 Փաստ Բավրայի մասին</button>
+    <button type="button" data-ai="quiz">🧠 Հարց տուր</button>
+    <button type="button" data-ai="chat">☕ Զրուցենք</button>
+  </div>
+  <form class="bavra-ai-form" id="bavraAiForm">
+    <input id="bavraAiInput" type="text" maxlength="180" placeholder="Գրիր հաղորդագրություն…" autocomplete="off" aria-label="Գրիր հաղորդագրություն">
+    <button type="submit">Ուղարկել</button>
+  </form>
+</section>
+
+
 <!-- IMAGE VIEWER -->
 
 <div
@@ -1196,6 +1267,118 @@ document.getElementById('next').addEventListener('click', () => {
 });
 
 renderQuiz();
+</script>
+
+
+<script>
+/* MINI BAVRA AI — offline, prepared Armenian conversations */
+(function(){
+  const panel = document.getElementById('bavraAiPanel');
+  const toggle = document.getElementById('bavraAiToggle');
+  const close = document.getElementById('bavraAiClose');
+  const messages = document.getElementById('bavraAiMessages');
+  const form = document.getElementById('bavraAiForm');
+  const input = document.getElementById('bavraAiInput');
+  if(!panel || !toggle || !messages || !form || !input) return;
+
+  const facts = [
+    'Բավրան գտնվում է Շիրակի մարզում՝ Հայաստանի հյուսիսում։',
+    'Այս կայքում Բավրայի բարձրությունը նշված է մոտ 2,150 մետր։',
+    'Հին Բավրան գտնվել է ներկայիս գյուղից ավելի հյուսիս՝ Վրաստանի սահմանին ավելի մոտ։',
+    'Կայքի պատմության համաձայն՝ Նոր Բավրայի եկեղեցու կառուցման գաղափարը տվել է Կորյուն Սումբուլյանը։',
+    'Բավրայի կայքում կարող ես տեսնել գյուղի լուսանկարները, քարտեզը և ընթացիկ եղանակը։'
+  ];
+  const quiz = [
+    {q:'Ո՞ր մարզում է գտնվում Բավրան։',a:['Շիրակի','Լոռու','Արագածոտնի'],correct:0,why:'Ճիշտ պատասխանն է՝ Շիրակի մարզ։'},
+    {q:'Որքա՞ն է Բավրայի բարձրությունը՝ ըստ այս կայքի։',a:['1,200 մ','2,150 մ','3,000 մ'],correct:1,why:'Կայքում նշված է մոտ 2,150 մետր։'},
+    {q:'Ո՞ր երկրի սահմանին է ավելի մոտ գտնվել Հին Բավրան։',a:['Իրանի','Վրաստանի','Թուրքիայի'],correct:1,why:'Ըստ կայքի պատմության՝ Վրաստանի սահմանին։'},
+    {q:'Ի՞նչ կարող ես դիտել այս կայքում։',a:['Բավրայի եղանակը','Ծովի ալիքները','Անապատի քարտեզը'],correct:0,why:'Կայքում կա Բավրայի ընթացիկ եղանակի բաժին։'}
+  ];
+  let factCursor = 0;
+  let quizCursor = 0;
+
+  function addMessage(text,who){
+    const item = document.createElement('div');
+    item.className = 'bavra-ai-message ' + who;
+    item.textContent = text;
+    messages.appendChild(item);
+    messages.scrollTop = messages.scrollHeight;
+  }
+  function bot(text){ addMessage(text,'bot'); }
+  function showFact(){
+    bot('📍 Փաստ ' + (factCursor + 1) + '/' + facts.length + '\n' + facts[factCursor]);
+    factCursor = (factCursor + 1) % facts.length;
+  }
+  function askQuiz(){
+    const item = quiz[quizCursor % quiz.length];
+    quizCursor++;
+    bot('🧠 ' + item.q + '\n' + item.a.map((v,i)=>(i+1)+'. '+v).join('\n') + '\n\nՊատասխանիր՝ գրելով 1, 2 կամ 3։');
+    panel.dataset.quizAnswer = String(item.correct);
+    panel.dataset.quizWhy = item.why;
+    panel.dataset.awaitingQuiz = 'yes';
+  }
+  function casualQuestion(){
+    const prompts = [
+      'Մի փոքր զրուցե՞նք։ Դու ի՞նչ ես նախընտրում՝ ☕ սուրճ, թե՞ 🍵 թեյ։',
+      'Ո՞ր եղանակն ես ավելի սիրում՝ ձմեռը, գարունը, ամառը, թե՞ աշունը։',
+      'Եթե ընտրելու լինեիր՝ լեռներ 🏔️, թե՞ ծով 🌊։',
+      'Ի՞նչ ես ավելի շատ սիրում՝ գիրք 📚, թե՞ խաղ 🎮։'
+    ];
+    bot(prompts[Math.floor(Math.random()*prompts.length)]);
+  }
+  function reply(raw){
+    const value = raw.trim();
+    const s = value.toLocaleLowerCase('hy-AM');
+    if(panel.dataset.awaitingQuiz === 'yes' && /^[1-3]$/.test(s)){
+      const right = Number(panel.dataset.quizAnswer);
+      panel.dataset.awaitingQuiz = 'no';
+      bot(Number(s)-1 === right ? '🎉 Ճիշտ է։ ' + panel.dataset.quizWhy : '🙂 Այս անգամ ոչ։ ' + panel.dataset.quizWhy);
+      bot('Կցանկանա՞ս ևս մեկ հարց։ Գրիր «հարց»։');
+      return;
+    }
+    if(/^(բարև|բարեւ|ողջույն|hello|hi)/.test(s)){ bot('Բարև՜ 😊 Ուրախ եմ, որ այցելել ես Բավրայի կայք։ Փաստ պատմե՞մ, թե՞ հարց տամ։'); return; }
+    if(s.includes('փաստ') || s.includes('բավրայի մասին') || s.includes('պատմիր')){ showFact(); return; }
+    if(s.includes('հարց') || s.includes('վիկտորին') || s.includes('quiz')){ askQuiz(); return; }
+    if(s.includes('սուրճ') || s.includes('թեյ')){
+      if(s.includes('սուրճ')) bot('☕ Սուրճի ընտրությո՜ւն։ Իսկ ո՞րն ես սիրում՝ քաղցր, թե՞ առանց շաքարի։');
+      else bot('🍵 Թեյի ընտրությո՜ւն։ Իսկ ո՞ր թեյն ես սիրում՝ սև, կանաչ, թե՞ բուսական։');
+      return;
+    }
+    if(s.includes('ձմեռ') || s.includes('գարուն') || s.includes('ամառ') || s.includes('աշուն')){
+      bot('Հետաքրքիր ընտրություն է։ Բավրայում եղանակներն իրենց յուրահատուկ բնավորությունն ունեն։ 😊');
+      return;
+    }
+    if(s.includes('լեռ') || s.includes('ծով')){ bot('🏔️ Լեռներն ու ծովը երկուսն էլ գեղեցիկ են։ Բավրան էլ իր բարձրադիր բնությամբ առանձնահատուկ է։'); return; }
+    if(s.includes('խաղ') || s.includes('գիրք')){ bot('Լավ ընտրություն է։ Իսկ ի՞նչ խաղ կամ գիրք ես սիրում։'); return; }
+    if(s.includes('շնորհակալ')){ bot('Խնդրե՜մ։ Բարի շրջայց Բավրայի կայքում։ 😊'); return; }
+    bot('Ես փոքրիկ՝ նախապես պատրաստված պատասխաններով Բավրա օգնական եմ, ոչ թե ամբողջական ChatGPT։ Կարող եմ պատմել Բավրայի մասին կամ հարց տալ։ Փորձիր գրել «փաստ», «հարց», «սուրճ» կամ «թեյ»։');
+  }
+
+  toggle.addEventListener('click',()=>{
+    const open = !panel.classList.contains('open');
+    panel.classList.toggle('open',open);
+    panel.setAttribute('aria-hidden',String(!open));
+    toggle.setAttribute('aria-expanded',String(open));
+    if(open) input.focus();
+  });
+  close.addEventListener('click',()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');toggle.setAttribute('aria-expanded','false');});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const value=input.value.trim();
+    if(!value) return;
+    addMessage(value,'user');
+    input.value='';
+    reply(value);
+  });
+  panel.querySelectorAll('[data-ai]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const action=button.dataset.ai;
+      if(action==='fact') showFact();
+      if(action==='quiz') askQuiz();
+      if(action==='chat') casualQuestion();
+    });
+  });
+})();
 </script>
 
 </body>
